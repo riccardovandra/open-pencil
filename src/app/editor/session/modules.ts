@@ -1,6 +1,6 @@
 import { computed, watch } from 'vue'
 
-import { resolveEditorProfile, type Editor } from '@open-pencil/core'
+import type { Editor } from '@open-pencil/core'
 import type { IORegistry } from '@open-pencil/core/io'
 import { createSelectedNodeState } from '@open-pencil/vue/editor/selection-state'
 
@@ -12,6 +12,7 @@ import { createMobileClipboardActions } from '@/app/editor/mobile-clipboard'
 import type { EditorPreparationController } from '@/app/editor/preparation/controller'
 import { createProfilerActions } from '@/app/editor/profiler'
 import type { AppEditorState } from '@/app/editor/session/types'
+import { rememberSidePanels, sidePanelsOpen } from '@/app/host/up-docs/side-panels'
 
 export function defineEditorStoreAccessors(store: object, editor: Editor) {
   Object.defineProperties(store, {
@@ -65,9 +66,13 @@ export function createEditorStoreModules(
   watch(
     () => state.documentKind,
     () => {
-      state.showUI = resolveEditorProfile(state).panelsOpen
+      state.showUI = sidePanelsOpen(state)
     },
     { immediate: true }
+  )
+  watch(
+    () => state.showUI,
+    (shown) => rememberSidePanels(state, shown)
   )
 
   return {

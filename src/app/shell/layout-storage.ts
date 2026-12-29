@@ -50,3 +50,24 @@ export function saveEditorLayout(layout: number[]): void {
   if (!IS_BROWSER) return
   window.localStorage.setItem(EDITOR_LAYOUT_KEY, JSON.stringify(layout))
 }
+
+const UP_DOCS_SIDE_PANELS_KEY = 'open-pencil:up-docs-side-panels'
+
+/** Whether the person last left the side panels shown inside UP Docs; hidden until they show them. */
+export function loadUpDocsSidePanels(): boolean {
+  if (!IS_BROWSER) return false
+  try {
+    return window.localStorage.getItem(UP_DOCS_SIDE_PANELS_KEY) === 'shown'
+  } catch {
+    return false
+  }
+}
+
+export function saveUpDocsSidePanels(shown: boolean): void {
+  if (!IS_BROWSER) return
+  try {
+    window.localStorage.setItem(UP_DOCS_SIDE_PANELS_KEY, shown ? 'shown' : 'hidden')
+  } catch (error) {
+    console.warn('[UP Docs] The side panels choice could not be kept', error)
+  }
+}

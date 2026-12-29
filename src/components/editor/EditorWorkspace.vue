@@ -11,6 +11,7 @@ import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
 import { useMessages } from '@open-pencil/vue/i18n'
 
 import { provideTabEditorStore } from '@/app/editor/active-store'
+import { isUpDocsHost } from '@/app/host/up-docs/channel'
 import { appRuntimeConfig } from '@/app/runtime/config'
 import { interfaceScaleFactor } from '@/app/shell/interface-scale'
 import { loadEditorLayout, saveEditorLayout } from '@/app/shell/layout-storage'
@@ -115,10 +116,11 @@ const canvasAlone = computed(
   () => !resolveEditorProfile(store.state).panels && store.visiblePaneCount.value <= 1
 )
 // A board keeps its tools when its panels are away, as FigJam always shows them, while they
-// draw: a pan-only preview has none. A phone keeps its drawer, which holds the panels and chat.
+// draw: a pan-only preview has none. In UP Docs a design does too, as it opens without panels.
+// A phone keeps its drawer, which holds the panels and chat.
 const toolsStay = computed(() => {
   const profile = resolveEditorProfile(store.state)
-  return !profile.panelsOpen && profile.pointer === 'tools'
+  return (isUpDocsHost() || !profile.panelsOpen) && profile.pointer === 'tools'
 })
 /**
  * Whether the side panels show. Hiding them keeps the splitter and its canvases mounted, so the

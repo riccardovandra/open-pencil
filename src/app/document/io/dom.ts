@@ -1,6 +1,5 @@
 import { basename, extname } from 'pathe'
 
-import { resolveEditorProfile } from '@open-pencil/core'
 import { remoteFileTitle } from '@open-pencil/core/io/remote'
 import type { DesignViewport } from '@open-pencil/dom-css'
 import { errorMessage } from '@open-pencil/std/errors'
@@ -16,6 +15,7 @@ import type { RenderedWebPage } from '@/app/document/io/url/render/page'
 import { importIconMatcher } from '@/app/editor/icons/provider'
 import type { EditorPreparationController } from '@/app/editor/preparation/controller'
 import type { EditorPreparationHandle } from '@/app/editor/preparation/types'
+import { sidePanelsOpen } from '@/app/host/up-docs/side-panels'
 import { notificationMessages } from '@/app/i18n/notifications'
 import { toast } from '@/app/shell/ui'
 import type { OpenedWebPage } from '@/app/tabs/open/file'
@@ -149,7 +149,7 @@ export function createDOMOpenActions({
     await nextFrame()
     await applyImportedDocument(editor, graph, load)
     // Into a reused tab too, the document opens with the panels its kind starts with.
-    state.showUI = resolveEditorProfile(editor.state).panelsOpen
+    state.showUI = sidePanelsOpen(editor.state)
     state.documentName = pageName
     // A later open supersedes this one while it waits for a hidden tab to be shown.
     await fitCurrentPageToViewport(load.signal)

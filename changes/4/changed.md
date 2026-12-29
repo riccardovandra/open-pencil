@@ -1,0 +1,1 @@
+- Inside UP Docs, a design opens with the side panels hidden and the toolbar shown, and remembers when you show them; the narrow layout no longer offers Share.
