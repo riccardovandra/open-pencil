@@ -1,6 +1,6 @@
 import { filename } from 'pathe/utils'
 
-import { resolveEditorProfile, type Editor } from '@open-pencil/core'
+import type { Editor } from '@open-pencil/core'
 import { stopFigReaderWorker } from '@open-pencil/core/io/formats/fig'
 import { errorMessage } from '@open-pencil/std/errors'
 import { nextFrame } from '@open-pencil/vue/shared/frame'
@@ -13,6 +13,7 @@ import { readReloadSource } from '@/app/document/io/reload-source'
 import { captureReloadState, restoreReloadState } from '@/app/document/io/reload-state'
 import type { NamedDocumentState, OpenFileOptions } from '@/app/document/io/state'
 import type { EditorPreparationController } from '@/app/editor/preparation/controller'
+import { sidePanelsOpen } from '@/app/host/up-docs/side-panels'
 import { notificationMessages } from '@/app/i18n/notifications'
 import { toast } from '@/app/shell/ui'
 
@@ -50,7 +51,7 @@ export function createOpenActions({
       load.update({ phase: 'materializing', detail: file.name })
       await applyImportedDocument(editor, imported, load)
       // Into a reused tab too, the document opens with the panels its kind starts with.
-      state.showUI = resolveEditorProfile(editor.state).panelsOpen
+      state.showUI = sidePanelsOpen(editor.state)
       state.documentName = filename(file.name) ?? file.name
       setDocumentSource(file.name, 'fig', handle, path)
       await fitCurrentPageToViewport()

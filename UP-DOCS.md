@@ -28,7 +28,8 @@ Each commit covers one concern, so an upstream sync is a rebase.
 5. Adds host mode (`?host=up-docs&parent=<origin>`, in `src/app/host/up-docs/`). It hides Home,
    the welcome screen, prompts, campaigns, the tab strip, Share and collaboration. It also turns
    off the service worker, online fonts, the local MCP probe, and the file menu items and keys
-   that open, create, close or save documents elsewhere.
+   that open, create, close or save documents elsewhere. A design opens with the side panels
+   hidden and the toolbar shown; the frame remembers when the person shows them.
 6. Adds the host bridge (`src/app/host/up-docs/bridge.ts`). The editor and the UP Docs page talk
    only through `postMessage`, and only with the parent origin. The protocol is described at the
    top of that file. The editor also refuses `eval`, file, settings and hidden-tool calls itself.

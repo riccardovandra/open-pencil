@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { isUpDocsHost } from '@/app/host/up-docs/channel'
 import { provideMobileHud } from '@/components/MobileHud/context'
 import MobileActionToast from '@/components/MobileHud/MobileActionToast.vue'
 import MobileActiveToolBadge from '@/components/MobileHud/MobileActiveToolBadge.vue'
@@ -8,6 +9,8 @@ import MobileShareButton from '@/components/MobileHud/MobileShareButton.vue'
 import MobileUndoRedo from '@/components/MobileHud/MobileUndoRedo.vue'
 
 provideMobileHud()
+// The UP Docs page around the editor owns sharing.
+const shares = !isUpDocsHost()
 </script>
 
 <template>
@@ -26,7 +29,7 @@ provideMobileHud()
     </div>
 
     <div class="pointer-events-auto flex items-center gap-1.5">
-      <MobileShareButton />
+      <MobileShareButton v-if="shares" />
       <MobileFileMenu />
     </div>
   </div>
