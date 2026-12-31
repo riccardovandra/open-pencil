@@ -37,6 +37,9 @@ Each commit covers one concern, so an upstream sync is a rebase.
    writes `up-docs-tools.json`, the tools UP Docs agents may call.
 8. `ci`: `.github/workflows/up-docs-release.yml` builds and tests pull requests and publishes
    tags.
+9. Ships open fonts for UP Docs (`src/app/host/up-docs/fonts/`), offered as the host's own fonts,
+   because the editor reaches no font service there. `families.ts` lists them and says how to add
+   one. Their licences are in the archive's `font-licenses/`.
 
 Upstream's chat end-to-end specs (`tests/e2e/chat/**`) and the floating-chat case in
 `tests/e2e/canvas/board/chrome.spec.ts` now fail. They are left unchanged so that rebases stay
