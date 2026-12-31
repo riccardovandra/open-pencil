@@ -23,6 +23,7 @@ import {
   downloadedFontCacheSummary as tauriDownloadedFontCacheSummary
 } from '@/app/editor/fonts/cache'
 import { isUpDocsHost } from '@/app/host/up-docs/channel'
+import { installUpDocsFonts } from '@/app/host/up-docs/fonts/install'
 import { isTauri } from '@/app/tauri/env'
 import { tauriFetch } from '@/app/tauri/http'
 import { IS_BROWSER, IS_TAURI } from '@/constants'
@@ -72,6 +73,7 @@ function configureTauriFontCache() {
 
 configureTauriFontCache()
 if (!isTauri()) fontManager.setWebFontFetch(browserWebFontFetch)
+if (isUpDocsHost()) installUpDocsFonts()
 
 let tauriFontsCache: HostFontFamily[] | null = null
 let tauriFontsPromise: Promise<HostFontFamily[]> | null = null

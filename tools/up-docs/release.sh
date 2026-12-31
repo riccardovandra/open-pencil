@@ -20,6 +20,9 @@ unset VITE_OPENPENCIL_FEEDBACK || true
 bun run build:packages
 bunx vite build --base ./
 bun tools/up-docs/tool-list.ts dist/up-docs-tools.json
+# The shipped fonts' licences travel with them.
+mkdir -p dist/font-licenses
+cp src/app/host/up-docs/fonts/files/*-OFL.txt dist/font-licenses/
 commit=$(git rev-parse HEAD 2>/dev/null || echo unknown)
 printf '{ "version": "%s", "commit": "%s", "protocol": 1 }\n' "$version" "$commit" \
   > dist/up-docs-release.json

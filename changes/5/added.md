@@ -1,0 +1,1 @@
+- Inside UP Docs, designs can use DM Sans, IBM Plex Mono, IBM Plex Sans Condensed, JetBrains Mono, Montserrat, Nunito, Plus Jakarta Sans, and Source Serif 4 besides Inter; the fonts come with the editor, so no font service is contacted.
